@@ -78,10 +78,10 @@ def process_reviews(data_path, text_column, csv_sep = ",",
     columns_selected = ["text"]
     if perform_sentiment_classification == True:
         # Removing emotion column in columns to keep just in case so we don't have duplicate columns
-        if "emotion" in columns_to_keep:
-            columns_to_keep.remove("emotion")
-        if "emotion_score" in columns_to_keep:
-            columns_to_keep.remove("emotion_score")
+        if "emotion_LinguaLoupe" in columns_to_keep:
+            columns_to_keep.remove("emotion_LinguaLoupe")
+        if "emotion_score_LinguaLoupe" in columns_to_keep:
+            columns_to_keep.remove("emotion_score_LinguaLoupe")
             
         # loading model
         model = load_classification_model_hugging_face(
@@ -170,8 +170,8 @@ def process_reviews(data_path, text_column, csv_sep = ",",
                 texts_list=data[text_column].tolist()
             )
 
-            data["emotion"] = sentiment_label
-            data["emotion_score"] = scores_classification
+            data["emotion_LinguaLoupe"] = sentiment_label
+            data["emotion_score_LinguaLoupe"] = scores_classification
 
         else:
             # Process all texts using the user specified batch size.
@@ -181,14 +181,14 @@ def process_reviews(data_path, text_column, csv_sep = ",",
                 dictionary_labels=labels
             )
 
-            data["emotion"] = sentiment_label
-            data["emotion_score"] = scores_classification
+            data["emotion_LinguaLoupe"] = sentiment_label
+            data["emotion_score_LinguaLoupe"] = scores_classification
 
             
             #data["review_emotion"] = data[text_column].apply(classify_sentiments)
 
         # Adding emotion and emotion_score to the columns that must be selected
-        columns_selected.extend(["emotion", "emotion_score"])
+        columns_selected.extend(["emotion_LinguaLoupe", "emotion_score_LinguaLoupe"])
 
     # Renaming text column so it its name can be used in other functions of the pipeline
     data = data.rename(columns = {text_column: "text"})

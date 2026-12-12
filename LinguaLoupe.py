@@ -11,7 +11,7 @@ warnings.filterwarnings(
 # If argument VERSION is being used, display LinguaLoupe version and quit.
 arguments_command_line = sys.argv[1:]
 if ('-v' in  arguments_command_line) or ('--version' in arguments_command_line):
-    print('v.0.5.5-alpha.')
+    print('v.0.6.0-beta')
     sys.exit()
 
 from src.run_pipeline import run_sentiment_pipeline
@@ -36,15 +36,15 @@ def main():
     parser.add_argument("-ckt", "--Columns_to_Keep_Text", help="If there are any columns in TEXT_DATA you want to keep in Text.csv, specify them with this argument.",
                         required=False, action="append", default=[])
     parser.add_argument("-gbc", "--group_by_column", help="Columns in TEXT_DATA by which to group by when summerizing the information, the results can be found in the file Summary.csv inside the output directory.",
-                        action="append", required=False, default=["emotion"])
+                        action="append", required=False, default=["emotion_LinguaLoupe"])
     parser.add_argument("-mean", "--mean_text", help="Columns in TEXT_DATA to compute the mean of in Summary.csv.",
                         action="append", required=False, default=[])
     parser.add_argument("-sum", "--sum_text", help="Columns in TEXT_DATA to sum in Summary.csv.",
                         action="append", required=False, default=[])
     parser.add_argument("-umap_colour", "--umap_colour", help="Column in TEXT_DATA by which the umap shown in the report will be colored by, this parameter can be specified more than once in case you want to generate multiple UMAPs coloured by different values.",
-                        default=["emotion"], action="append",
+                        default=["emotion_LinguaLoupe"], action="append",
                         required=False)
-    parser.add_argument("-col", "--Category_Column", required=False, default="emotion", type=str, help="Column by which to divide text in the report. By default it is a new column called 'emotion' created by the pipeline.")
+    parser.add_argument("-col", "--Category_Column", required=False, default="emotion_LinguaLoupe", type=str, help="Column by which to divide text in the report. By default it is a new column called 'emotion' created by the pipeline.")
 
     parser.add_argument("-o", "--output_directory", type=str, help="Output directory, it will be the current working directory by default.", default=os.getcwd(),
                             required=False)
@@ -106,12 +106,12 @@ def main():
     count_text_group = args.group_by_column
     gr_col = args.Category_Column
 
-    if ("emotion" not in count_text_group) and ((r_classification == True) or (gr_col == "emotion")):
-        count_text_group.append("emotion")
-    elif ((r_classification == False) or (gr_col != "emotion")):
-        count_text_group.remove("emotion")
+    if ("emotion_LinguaLoupe" not in count_text_group) and ((r_classification == True) or (gr_col == "emotion_LinguaLoupe")):
+        count_text_group.append("emotion_LinguaLoupe")
+    elif ((r_classification == False) or (gr_col != "emotion_LinguaLoupe")):
+        count_text_group.remove("emotion_LinguaLoupe")
 
-    if (gr_col != "emotion") and (gr_col not in cols_keep_text):
+    if (gr_col != "emotion_LinguaLoupe") and (gr_col not in cols_keep_text):
         cols_keep_text.append(gr_col)
 
 
@@ -152,8 +152,8 @@ def main():
     lang = args.language
     u_col = args.umap_colour
 
-    if ((r_classification == False) or (gr_col != "emotion")) and ("emotion" in u_col):
-        u_col.remove("emotion")
+    if ((r_classification == False) or (gr_col != "emotion_LinguaLoupe")) and ("emotion_LinguaLoupe" in u_col):
+        u_col.remove("emotion_LinguaLoupe")
 
     if (r_classification == True) and (gr_col not in u_col):
         u_col.append(gr_col)
@@ -199,9 +199,10 @@ def main():
     print(f"Show tables set to: {show_tables}, Clean html set to: {c_html}")
 
     for c in u_col:
-        if (c != "emotion") and (c not in cols_keep_text):
-            print(f"{c} not in Columns_to_Keep_Text")
-            exit()
+        if (c != "emotion_LinguaLoupe") and (c not in cols_keep_text):
+            print(f"{c} not in COLUMNS_TO_KEEP_TEXT, adding it.")
+            cols_keep_text.append(c)
+            #exit()
 
     # Check if EMBEDDING_MODEL has been set to default, if that's the case two between 
     # the two default options based on whether the language is english or not.

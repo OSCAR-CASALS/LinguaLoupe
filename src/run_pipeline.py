@@ -12,11 +12,11 @@ import re
 
 def run_sentiment_pipeline(text_data, title, text_col, cols_keep_text,
                            count_text_group, mean_text_cols, sum_text_cols,
-                           output_directory, csv_sep, ch_size, m_topic_size, lang, umap_colour = ["emotion"],
+                           output_directory, csv_sep, ch_size, m_topic_size, lang, umap_colour = ["emotion_LinguaLoupe"],
                            umap_metric="cosine", umap_neighbours = 15, umap_minimum_distance = 0.1, model_type = "cardiffnlp/twitter-roberta-base-sentiment",
                            n_neighbours_BERTopic = 15, umap_n_components_BERTopic = 5, low_memory_BERTopic = True,
                            clean_html = True, include_tables = False, sentiment_classification = True, embedding_model_name = "all-MiniLM-L6-v2",
-                           embedding_device = None, sentiment_device = -1,group_column = "emotion", m_topic_size_global = 10,
+                           embedding_device = None, sentiment_device = -1,group_column = "emotion_LinguaLoupe", m_topic_size_global = 10,
                            n_neighbours_BERTopic_global = 15, umap_n_components_BERTopic_global = 5, emotion_labels = None,
                            summarization_model = None, temperature_summarization_model = 0.3,
                            summary_table_topics_report_show = False, Three_dimensions_umap = False, marker_size_umap_overview = 1, max_len_texts = 512,
@@ -29,7 +29,7 @@ def run_sentiment_pipeline(text_data, title, text_col, cols_keep_text,
     # If group_column is not emotion, it means that the user has set up another column to devide the report in groups and therefore
     # it is not needed to perform sentiment classification.
     sent_class = sentiment_classification
-    if group_column != "emotion":
+    if group_column != "emotion_LinguaLoupe":
         sent_class = False
     # Classify sentiments into negative, positive and neutral.
     print("Classifiying text into emotions...")
@@ -46,7 +46,11 @@ def run_sentiment_pipeline(text_data, title, text_col, cols_keep_text,
         # Count ammount of text for each group.
         #print(reviews.columns.tolist())
         for gr in reviews[group_column].unique():
-            print(f"Ammount of {gr} Texts: {reviews[reviews[group_column] == gr].shape[0]}")
+            ammount_emmotion_df = reviews[reviews[group_column] == gr].shape[0]
+            print(f"Ammount of {gr} Texts: {ammount_emmotion_df}")
+
+            if ammount_emmotion_df < m_topic_size:
+                raise Exception(f"The number of {gr} texts must be bigger than the MINIMUM_TOPIC_SIZE ({m_topic_size}).")
     
     # Perform topic modelling
     print("Dividing text into topics...")

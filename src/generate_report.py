@@ -67,9 +67,9 @@ def generate_html_table(df, table_id):
     return html_restulting
 
 
-def generate_report(title, review_dataframe, topic_models, Global_topic_Model,lang="english", path = "", umap_summ_color = ["emotion"],
+def generate_report(title, review_dataframe, topic_models, Global_topic_Model,lang="english", path = "", umap_summ_color = ["emotion_LinguaLoupe"],
                     umap_met="cosine", neighbours_umap = 15, min_dist_umap = 0.1, include_table_emotions = False,
-                    sentiment_classification = True, group_col = "emotion", show_topics_table = False, multidimension_UMAP = False, marker_size = 1):
+                    sentiment_classification = True, group_col = "emotion_LinguaLoupe", show_topics_table = False, multidimension_UMAP = False, marker_size = 1):
     '''
     Generate html report for an exploratory sentiment and topic analysis.
     '''
@@ -737,7 +737,7 @@ button:hover{
         {div_histogram}
 '''
 
-        if group_col == "emotion":
+        if group_col == "emotion_LinguaLoupe":
             separator_overview_sentiments += "<h2>Sentiment Analysis</h2>"
         else:
             separator_overview_sentiments += f"<h2>{group_col}</h2>"

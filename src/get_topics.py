@@ -131,7 +131,7 @@ def topic_modelling(df, review_columns, min_topic_size=10, language="english", n
 
     return topic_model, top_topics
 
-def review_topics(df, review_column = "text",emotion_column = "emotion", min_topic_size=10, min_topic_size_global = 10,
+def review_topics(df, review_column = "text",emotion_column = "emotion_LinguaLoupe", min_topic_size=10, min_topic_size_global = 10,
                   language="english", n_neighbors=15, n_components=5, low_memory= True, perform_sentiment_classification = True,
                   embedding_model_name = "all-MiniLM-L6-v2", embedding_device = None, n_neighbors_global = 15, n_components_global = 5,
                   Summarization_Model = None, min_summary_length = 14, max_summary_length = 40,
