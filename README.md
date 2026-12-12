@@ -57,7 +57,7 @@ First, download the wheel file for the latest LinguaLoupe version provided in th
 Once downloaded, you can simply run pipx install. You can specify a Python version installed on your system with --python or remove this argument to use the default one.
 
 ```
-pipx install lingualoupe-0.6.0a0-py3-none-any.whl
+pipx install --python python3.14 lingualoupe-0.5.5a0-py3-none-any.whl
 ```
 
 You can test if LinguaLoupe has been installed correctly through the following command.
