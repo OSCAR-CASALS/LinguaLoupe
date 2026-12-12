@@ -47,7 +47,7 @@ Pipx also allows you to install Command Line Tools from a repository URL.
 To install LinguaLoupe with this method, you just need to execute the following command.
 
 ```
-pipx install --python python3.14 git+https://github.com/OSCAR-CASALS/LinguaLoupe.git
+pipx install git+https://github.com/OSCAR-CASALS/LinguaLoupe.git
 ```
 
 ### Wheel file
